@@ -436,17 +436,6 @@ function App() {
     setNotice("Viewed history cleared");
   }
 
-  function resetDemo() {
-    if (!window.confirm("Reset all your demo stories and saved data?")) return;
-
-    setStories(starterStories);
-    setLiked([]);
-    setViewed([]);
-    setGenre("All");
-    setActiveTab("discover");
-    setNotice("Demo data reset");
-  }
-
   function StoryItem({ story, showRemove = false }) {
     return (
       <div className="story-list-item">
@@ -537,9 +526,6 @@ function App() {
               <span>Signed in</span>
             </div>
           </div>
-          <button className="reset-button" onClick={resetDemo}>
-            ↻ Reset demo data
-          </button>
           <button
             className="reset-button"
             onClick={() => supabase.auth.signOut()}
